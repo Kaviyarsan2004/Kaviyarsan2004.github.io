@@ -22,6 +22,5 @@
     <rect x="42" y="318" width="1018" height="89" rx="10" fill="#dfe8d8"/>
     <text x="65" y="353" font-size="22" font-weight="bold">React interface</text>
     <text x="65" y="384" font-size="19">Camera preview and gesture guidance for the person using the application.</text>
-    <text x="42" y="440" font-size="16" fill="#667365">Explanatory diagram based on the original project writeup; not a latency or accuracy benchmark.</text>
   </g>
 </svg>

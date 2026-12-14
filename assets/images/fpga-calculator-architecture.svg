@@ -14,7 +14,6 @@
     <text x="65" y="412" font-size="21">btnD → Synchronizer → Debouncer → Pulse generator</text>
     <text x="65" y="460" font-size="21">btnC → Reset</text>
     <text x="65" y="498" font-size="18" fill="#685e4b">The input path and reset support the arithmetic and display logic.</text>
-    <text x="42" y="574" font-size="17" fill="#685e4b">Module summary reconstructed from the original project writeup.</text>
-    <text x="42" y="600" font-size="17" fill="#685e4b">This is an explanatory diagram, not an exported Vivado schematic or a recorded timing trace.</text>
+    <text x="42" y="574" font-size="17" fill="#685e4b">VHDL modules · Basys 3 · Vivado</text>
   </g>
 </svg>

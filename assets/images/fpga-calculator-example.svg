@@ -13,6 +13,5 @@
     <rect x="42" y="327" width="690" height="174" rx="10" fill="#e9dfce"/><text x="65" y="370" font-size="22" font-weight="bold">Same value, different representations</text><text x="65" y="412" font-size="21">The arithmetic result stays binary inside the logic.</text><text x="65" y="452" font-size="21">The decoder selects segments for the visible digits.</text>
     <rect x="799" y="327" width="259" height="174" rx="10" fill="#26382e"/>
     <g fill="#d3ec8c"><rect x="872" y="357" width="12" height="48" rx="4"/><rect x="872" y="417" width="12" height="48" rx="4"/><rect x="935" y="342" width="57" height="12" rx="4"/><rect x="924" y="357" width="12" height="48" rx="4"/><rect x="935" y="405" width="57" height="12" rx="4"/><rect x="992" y="417" width="12" height="48" rx="4"/><rect x="935" y="468" width="57" height="12" rx="4"/></g>
-    <text x="42" y="543" font-size="17" fill="#685e4b">Illustrative arithmetic and segment patterns; not a photograph or a measured board output.</text>
   </g>
 </svg>

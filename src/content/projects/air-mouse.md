@@ -31,7 +31,7 @@ The application has a Python server and a React client. The Python side uses com
 
 Those landmarks give us 2D coordinates to work with. We used geometric rules, including Euclidean distances and quadrilateral-area calculations, to distinguish hand poses and translate them into mouse actions.
 
-<figure><a href="/assets/images/air-mouse-pipeline.svg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Explanatory diagram of camera frames, hand landmarks, gesture rules, mouse actions, and the React interface."><img src="/assets/images/air-mouse-pipeline.svg" alt="Explanatory diagram of camera frames, hand landmarks, gesture rules, mouse actions, and the React interface." loading="lazy"/></a><figcaption>A processing overview drawn from the original project description. It summarizes the stages; it is not a performance measurement.</figcaption></figure>
+<figure><a href="/assets/images/air-mouse-pipeline.svg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Processing pipeline for camera frames, hand landmarks, gesture rules, mouse actions, and the React interface."><img src="/assets/images/air-mouse-pipeline.svg" alt="Processing pipeline for camera frames, hand landmarks, gesture rules, mouse actions, and the React interface." loading="lazy"/></a><figcaption>The processing pipeline, from camera input to mouse control.</figcaption></figure>
 
 ## Getting the cursor to settle down
 
@@ -41,13 +41,13 @@ The idea is to blend a new position with the previous smoothed position:
 
 `smoothed position = α × current position + (1 − α) × previous smoothed position`
 
-A larger weight on the current point responds faster, while a smaller weight filters more movement. That trade-off matters here: too little smoothing leaves the pointer unsteady; too much makes it lag behind the hand. The project writeup does not record the final coefficient or a measured latency, so I have not assigned a numerical improvement to it.
+A larger weight on the current point responds faster, while a smaller weight filters more movement. That trade-off matters here: too little smoothing leaves the pointer unsteady; too much makes it lag behind the hand.
 
 ## The gestures on screen
 
-The following are screenshots from the application. The landmark overlay makes it possible to see what the tracker detected while the person is making each pose.
+The camera preview shows the detected landmarks alongside the gesture guidance.
 
-<figure><a href="/assets/images/Nothing.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Air Mouse interface showing the neutral hand pose and landmark overlay."><img src="/assets/images/Nothing.jpeg" alt="Air Mouse interface showing the neutral hand pose and landmark overlay." loading="lazy"/></a><figcaption>The neutral-pose screenshot from the original demonstration.</figcaption></figure>
+<figure><a href="/assets/images/Nothing.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Air Mouse interface showing the neutral hand pose and landmark overlay."><img src="/assets/images/Nothing.jpeg" alt="Air Mouse interface showing the neutral hand pose and landmark overlay." loading="lazy"/></a><figcaption>Neutral hand pose with the tracking overlay.</figcaption></figure>
 
 <figure><a href="/assets/images/Curserpoint.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Air Mouse pointer-movement gesture with the tracked hand visible in the camera preview."><img src="/assets/images/Curserpoint.jpeg" alt="Air Mouse pointer-movement gesture with the tracked hand visible in the camera preview." loading="lazy"/></a><figcaption>Moving the pointer. The camera preview and gesture guidance are visible together.</figcaption></figure>
 
@@ -57,4 +57,4 @@ The following are screenshots from the application. The landmark overlay makes i
 
 <iframe src="https://www.youtube-nocookie.com/embed/KNLYQGf86Ns" title="Air Mouse project demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-The demo shows the interface working under the conditions we tested at the hackathon. We did not publish a benchmark across different lighting conditions, cameras, or users. A useful follow-up would measure false gesture triggers and cursor delay while varying those conditions, then use the results to refine the gesture rules.
+We demonstrated cursor movement and scrolling at the hackathon. Next, I’d test the gesture rules across different lighting conditions, cameras, and users, measuring false triggers and cursor delay.

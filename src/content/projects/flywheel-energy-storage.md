@@ -11,7 +11,7 @@ imageAlt: 'CAD assembly of a flywheel experiment with a motor, purple driven gea
 featured: true
 note: 'Storage for Energy Systems · ISE 454X / SSIE 554X · With Ali Nassar and Elizabeth Ruffy.'
 links:
-  - label: Project presentation (PowerPoint)
+  - label: Download PowerPoint
     url: /presentations/flywheel-energy-storage.pptx
 ---
 
@@ -25,7 +25,7 @@ The cycle is straightforward: the starter spins up the assembly, the drive disen
 
 The rig places a starter motor and DC generator on a wooden platform. The starter’s retractable pinion engages a **60-tooth driven gear**. Removing starter power allows the pinion to disengage so the assembly can coast down without remaining driven by the starter.
 
-We worked from caliper measurements and CAD to position the components. The presentation records these design dimensions:
+We used caliper measurements and CAD to position the components. The main dimensions are:
 
 | Feature               | Design value |
 | --------------------- | ------------ |
@@ -38,9 +38,9 @@ We worked from caliper measurements and CAD to position the components. The pres
 
 <div class="image-grid"><figure><a href="/assets/images/flywheel-cad-top.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Top CAD view showing the starter, driven gear, generator, and mounting platform."><img src="/assets/images/flywheel-cad-top.webp" alt="Top CAD view showing the starter, driven gear, generator, and mounting platform." loading="lazy"/></a><figcaption>Top view: the relative positions of the two machines and driven gear.</figcaption></figure><figure><a href="/assets/images/flywheel-cad-side.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Side CAD view showing gear engagement, shaft height, and supports."><img src="/assets/images/flywheel-cad-side.webp" alt="Side CAD view showing gear engagement, shaft height, and supports." loading="lazy"/></a><figcaption>Side view: shaft height and the supporting structure.</figcaption></figure></div>
 
-<figure><a href="/assets/images/flywheel-printed-gear.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Purple 3D-printed driven gear being measured beside the mounting platform."><img src="/assets/images/flywheel-printed-gear.webp" alt="Purple 3D-printed driven gear being measured beside the mounting platform." loading="lazy"/></a><figcaption>The printed driven gear during the build, from slide 10.</figcaption></figure>
+<figure><a href="/assets/images/flywheel-printed-gear.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Purple 3D-printed driven gear being measured beside the mounting platform."><img src="/assets/images/flywheel-printed-gear.webp" alt="Purple 3D-printed driven gear being measured beside the mounting platform." loading="lazy"/></a><figcaption>The 3D-printed driven gear during assembly.</figcaption></figure>
 
-<figure><a href="/assets/images/flywheel-prototype.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Assembled bench prototype with the starter motor, generator, purple driven gear, and wooden base."><img src="/assets/images/flywheel-prototype.webp" alt="Assembled bench prototype with the starter motor, generator, purple driven gear, and wooden base." loading="lazy"/></a><figcaption>The assembled prototype, slide 11. This is the physical setup behind the CAD views.</figcaption></figure>
+<figure><a href="/assets/images/flywheel-prototype.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: Assembled bench prototype with the starter motor, generator, purple driven gear, and wooden base."><img src="/assets/images/flywheel-prototype.webp" alt="Assembled bench prototype with the starter motor, generator, purple driven gear, and wooden base." loading="lazy"/></a><figcaption>The starter, driven gear, and generator mounted on the wooden base.</figcaption></figure>
 
 ## Power, control, and data acquisition
 
@@ -76,4 +76,4 @@ The generator signal needs a speed calibration before it can supply `ω`. The pl
 
 ## Current progress
 
-The project material documents the CAD, printed gear, bench assembly, wiring, and measurement plan. Completed coast-down recordings and efficiency calculations are not included yet. Once those recordings are available, they can be added here alongside the setup figures to show the actual comparison between inserts.
+The mechanical prototype is assembled, and the wiring and measurement plan are laid out. The next step is to record coast-down runs for each insert, calculate stored energy, and compare the results under the same load and starting speed.
