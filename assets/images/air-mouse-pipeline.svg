@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" role="img" aria-labelledby="title desc">
+  <title id="title">Air Mouse processing pipeline</title>
+  <desc id="desc">Camera frames are processed into hand landmarks, evaluated with gesture rules, then smoothed and translated into mouse actions. React presents the camera view and gesture guidance.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#547960"/></marker></defs>
+  <rect width="1100" height="460" rx="16" fill="#f2f5ee"/>
+  <g font-family="Arial, sans-serif" fill="#183d2f">
+    <text x="42" y="53" font-size="20" letter-spacing="2">AIR MOUSE · PROCESSING OVERVIEW</text>
+    <g fill="white" stroke="#a0b49e" stroke-width="2">
+      <rect x="42" y="104" width="226" height="176" rx="10"/>
+      <rect x="306" y="104" width="226" height="176" rx="10"/>
+      <rect x="570" y="104" width="226" height="176" rx="10"/>
+      <rect x="834" y="104" width="226" height="176" rx="10"/>
+    </g>
+    <g stroke="#547960" stroke-width="3" marker-end="url(#arrow)"><path d="M269 192h28"/><path d="M533 192h28"/><path d="M797 192h28"/></g>
+    <g font-size="23" font-weight="bold"><text x="65" y="147">Camera</text><text x="329" y="147">Hand landmarks</text><text x="593" y="147">Gesture rules</text><text x="857" y="147">Mouse actions</text></g>
+    <g font-size="19" fill="#526056">
+      <text x="65" y="191">Video frames</text><text x="65" y="224">OpenCV / Python</text>
+      <text x="329" y="191">2D coordinates</text><text x="329" y="224">MediaPipe</text>
+      <text x="593" y="191">Distances &amp; areas</text><text x="593" y="224">Pose decisions</text>
+      <text x="857" y="191">Move, click, scroll</text><text x="857" y="224">Cursor smoothing</text>
+    </g>
+    <rect x="42" y="318" width="1018" height="89" rx="10" fill="#dfe8d8"/>
+    <text x="65" y="353" font-size="22" font-weight="bold">React interface</text>
+    <text x="65" y="384" font-size="19">Camera preview and gesture guidance for the person using the application.</text>
+    <text x="42" y="440" font-size="16" fill="#667365">Explanatory diagram based on the original project writeup; not a latency or accuracy benchmark.</text>
+  </g>
+</svg>

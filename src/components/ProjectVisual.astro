@@ -1,0 +1,144 @@
+---
+import EnergyLandscape from './EnergyLandscape.astro';
+interface Props {
+  visual: string;
+  image?: string;
+  alt?: string;
+}
+const { visual, image, alt = '' } = Astro.props;
+---
+
+<div class:list={['project-visual', `visual-${visual}`]}>
+  {image ? (
+    <img src={image} alt={alt} loading="lazy" decoding="async" width="1000" height="650" />
+  ) : visual === 'energy' || visual === 'downscaling' ? (
+    <EnergyLandscape compact />
+  ) : visual === 'materials' ? (
+    <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2" opacity=".6">
+        <path d="m250 42 112 66v122l-112 64-112-64V108Z M138 108l112 65 112-65 M250 173v121 M250 42v131 M138 230l224-122 M138 108l224 122" />
+      </g>
+      {[
+        [250, 42],
+        [362, 108],
+        [362, 230],
+        [250, 294],
+        [138, 230],
+        [138, 108],
+        [250, 173],
+      ].map(([cx, cy], i) => (
+        <circle
+          cx={cx}
+          cy={cy}
+          r={i === 6 ? 26 : 15}
+          fill={i % 2 ? '#dee2f5' : '#8389ca'}
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      ))}
+    </svg>
+  ) : visual === 'gesture' ? (
+    <svg viewBox="0 0 500 300" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3">
+        <path d="m182 246-34-57 7-12 18 8 17 23-10-91 8-10 9 6 14 70 2-112 10-8 10 9 4 108 11-92 10-5 8 10-5 91 20-55 11-3 8 11-15 78-22 45Z" />
+        <path d="m302 91 55 20-24 10-10 25Z" stroke-linejoin="round" />
+        <path d="M304 67v-14m-23 25-10-9m57 7 11-9" stroke-width="2" />
+      </g>
+      <g fill="currentColor">
+        {[
+          [182, 246],
+          [173, 185],
+          [180, 117],
+          [211, 183],
+          [213, 71],
+          [237, 179],
+          [248, 87],
+          [262, 181],
+          [282, 133],
+          [259, 246],
+        ].map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="4" />
+        ))}
+      </g>
+      <text x="347" y="221" fill="currentColor" font-size="14" font-family="monospace">
+        NO TOUCH.
+      </text>
+      <text x="347" y="242" fill="currentColor" font-size="14" font-family="monospace">
+        JUST MOTION.
+      </text>
+    </svg>
+  ) : visual === 'circuit' ? (
+    <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2">
+        <rect x="185" y="91" width="130" height="118" rx="8" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <>
+            <path d={`M${200 + i * 20} 72v19m0 118v19 M166 ${102 + i * 19}h19m130 0h19`} />
+          </>
+        ))}
+        <path d="M61 151h50l19-41 24 84 24-43h7m149 0h36l18-35 24 70 20-35h37" />
+        <path d="M221 127h58v46h-58Z" stroke-dasharray="5 4" />
+      </g>
+      <text
+        x="250"
+        y="157"
+        text-anchor="middle"
+        fill="currentColor"
+        font-family="monospace"
+        font-size="13"
+      >
+        FPGA
+      </text>
+    </svg>
+  ) : visual === 'population' || visual === 'mapping' ? (
+    <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+      {Array.from({ length: 7 }, (_, x) =>
+        Array.from({ length: 4 }, (_, y) => (
+          <rect
+            x={80 + x * 48}
+            y={51 + y * 48}
+            width="43"
+            height="43"
+            rx="3"
+            fill="currentColor"
+            opacity={0.12 + ((x * 7 + y * 3) % 8) * 0.09}
+          />
+        )),
+      )}
+      <path
+        d="m92 229 66-60 45 18 66-80 53 27 67-62"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-dasharray="4 5"
+      />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+      <rect
+        x="80"
+        y="54"
+        width="340"
+        height="196"
+        rx="10"
+        fill="white"
+        fill-opacity=".55"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+      <path d="M80 88h340" stroke="currentColor" />
+      <g fill="currentColor">
+        <circle cx="99" cy="71" r="3" />
+        <circle cx="111" cy="71" r="3" />
+        <circle cx="123" cy="71" r="3" />
+        <rect x="102" y="109" width="73" height="119" rx="3" opacity=".15" />
+        <rect x="194" y="109" width="135" height="12" rx="3" opacity=".35" />
+        {[0, 1, 2].map((i) => (
+          <>
+            <rect x="194" y={139 + i * 29} width="200" height="18" rx="3" opacity=".1" />
+            <circle cx="206" cy={148 + i * 29} r="3" opacity=".6" />
+          </>
+        ))}
+      </g>
+    </svg>
+  )}
+</div>

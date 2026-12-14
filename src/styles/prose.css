@@ -1,0 +1,147 @@
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.prose h2 {
+  font-size: 1.9rem;
+  letter-spacing: -0.04em;
+  margin: 44px 0 20px;
+  scroll-margin-top: 30px;
+}
+.prose h3 {
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  margin: 30px 0 14px;
+}
+.prose p {
+  margin: 0 0 22px;
+  color: #526056;
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--green-mid);
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 25px;
+  padding-left: 24px;
+  color: #526056;
+}
+.prose li {
+  margin-bottom: 10px;
+  padding-left: 5px;
+}
+.prose li::marker {
+  color: #729457;
+}
+.prose img {
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #eef0e9;
+  margin: 26px 0 12px;
+}
+.prose blockquote {
+  margin: 25px 0;
+  border-left: 3px solid #8fa76d;
+  padding: 12px 0 12px 23px;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+}
+.prose blockquote p {
+  margin: 0;
+  color: var(--green);
+}
+.prose iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 4px;
+  margin: 20px 0 28px;
+}
+.prose figure {
+  margin: 28px 0;
+}
+.prose figure > a {
+  display: block;
+  border-radius: 4px;
+}
+.prose figure > a:focus-visible {
+  outline: 3px solid var(--green-mid);
+  outline-offset: 5px;
+}
+.prose figure > a img {
+  margin: 0;
+}
+.prose .figure-tall img {
+  max-height: none;
+}
+.prose figcaption {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 35px 0;
+}
+.prose code {
+  font-size: 0.9em;
+  background: #e9ede5;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+.prose pre {
+  padding: 20px;
+  overflow: auto;
+}
+.prose table {
+  display: block;
+  overflow: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose th,
+.prose td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.prose .image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 25px 0;
+}
+.prose .image-grid img {
+  margin: 0;
+}
+.prose .image-grid figure {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .prose {
+    font-size: 1rem;
+  }
+  .prose h2 {
+    font-size: 1.65rem;
+    margin-top: 34px;
+  }
+  .prose h3 {
+    font-size: 1.3rem;
+  }
+  .prose .image-grid {
+    grid-template-columns: 1fr;
+  }
+}

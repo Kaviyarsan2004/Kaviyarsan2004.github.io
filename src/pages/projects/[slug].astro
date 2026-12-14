@@ -1,0 +1,113 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const { title, description, category, year, tags, visual, image, imageAlt, links, note } =
+  project.data;
+const others = (await getCollection('projects'))
+  .filter((p) => p.id !== project.id)
+  .sort(
+    (a, b) =>
+      Number(b.data.category === category) - Number(a.data.category === category) ||
+      a.data.order - b.data.order,
+  )
+  .slice(0, 3);
+---
+
+<Base title={title} description={description}>
+  <header class="container project-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/work/">All work</a>
+      <span aria-hidden="true">/</span>
+      <span>{category}</span>
+    </nav>
+    <p class="eyebrow">
+      {category} · {year}
+    </p>
+    <h1>{title}</h1>
+    <p class="project-deck">{description}</p>
+    <ul class="tags" aria-label="Project technologies">
+      {tags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  </header>
+  <div class="container project-layout">
+    <article class="project-body">
+      {image ? (
+        <a
+          class="project-hero-image"
+          href={image}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open full-size image: ${imageAlt || title}`}
+        >
+          <ProjectVisual visual={visual} image={image} alt={imageAlt} />
+        </a>
+      ) : (
+        <ProjectVisual visual={visual} />
+      )}
+      <p class="figure-guide">Select a figure below to view it at full size.</p>
+      <div class="prose">
+        <Content />
+      </div>
+      {note && <p class="project-source-note">{note}</p>}
+    </article>
+    <aside class="project-aside" aria-label="Project information">
+      {links.length > 0 && (
+        <div class="aside-block">
+          <h2>Explore the work</h2>
+          {links.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+      <div class="aside-block">
+        <h2>On this page</h2>
+        <ul>
+          {headings
+            .filter((h) => h.depth === 2)
+            .map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+        </ul>
+      </div>
+      <div class="aside-block">
+        <h2>More to explore</h2>
+        <p>Research, software, and hardware from across my engineering journey.</p>
+        <a href="/work/" style="margin-top:14px">
+          Browse all projects
+        </a>
+      </div>
+    </aside>
+  </div>
+  <section class="related-section" aria-labelledby="related-title">
+    <div class="container">
+      <h2 id="related-title">
+        Keep <span class="serif">exploring.</span>
+      </h2>
+      <div class="project-grid">
+        {others.map((other) => (
+          <ProjectCard project={other} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

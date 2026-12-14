@@ -1,0 +1,32 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section class="contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow">Good work starts with a conversation</p>
+        <h2 id="contact-title">
+          Let’s think <span class="serif">bigger.</span>
+        </h2>
+        <p>
+          Working on energy systems, optimization, or a problem worth solving? I’d love to compare
+          notes.
+        </p>
+      </div>
+      <a class="button button-lime" href={`mailto:${profile.email}`}>
+        Get in touch
+      </a>
+    </div>
+    <div class="contact-links">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+  <title id="title">Worked example: three times seven on the calculator</title>
+  <desc id="desc">Input A is binary 0011 or three. Input B is binary 0111 or seven. Their product is binary 00010101, decimal twenty-one, or hexadecimal 15. The two hexadecimal digits are decoded into seven-segment patterns for one and five.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#705e40"/></marker></defs>
+  <rect width="1100" height="570" rx="16" fill="#f5f0e7"/>
+  <g font-family="Arial, sans-serif" fill="#403622">
+    <text x="42" y="53" font-size="20" letter-spacing="2">WORKED EXAMPLE · 3 × 7</text>
+    <g fill="white" stroke="#bdac8b" stroke-width="2"><rect x="42" y="107" width="280" height="157" rx="10"/><rect x="390" y="107" width="342" height="157" rx="10"/><rect x="800" y="107" width="258" height="157" rx="10"/></g>
+    <g stroke="#705e40" stroke-width="3" marker-end="url(#arrow)"><path d="M325 188h54"/><path d="M735 188h54"/><path d="M930 267v49"/></g>
+    <text x="65" y="148" font-size="21" font-weight="bold">Switch values</text><text x="65" y="192" font-size="23" font-family="monospace">A = 0011 (3)</text><text x="65" y="231" font-size="23" font-family="monospace">B = 0111 (7)</text>
+    <text x="413" y="148" font-size="21" font-weight="bold">Binary product</text><text x="413" y="197" font-size="31" font-family="monospace">0001 0101</text><text x="413" y="236" font-size="20">21 decimal = 0x15</text>
+    <text x="823" y="148" font-size="21" font-weight="bold">Hexadecimal digits</text><text x="823" y="199" font-size="30" font-family="monospace">1      5</text><text x="823" y="238" font-size="18">Decode each nibble</text>
+    <rect x="42" y="327" width="690" height="174" rx="10" fill="#e9dfce"/><text x="65" y="370" font-size="22" font-weight="bold">Same value, different representations</text><text x="65" y="412" font-size="21">The arithmetic result stays binary inside the logic.</text><text x="65" y="452" font-size="21">The decoder selects segments for the visible digits.</text>
+    <rect x="799" y="327" width="259" height="174" rx="10" fill="#26382e"/>
+    <g fill="#d3ec8c"><rect x="872" y="357" width="12" height="48" rx="4"/><rect x="872" y="417" width="12" height="48" rx="4"/><rect x="935" y="342" width="57" height="12" rx="4"/><rect x="924" y="357" width="12" height="48" rx="4"/><rect x="935" y="405" width="57" height="12" rx="4"/><rect x="992" y="417" width="12" height="48" rx="4"/><rect x="935" y="468" width="57" height="12" rx="4"/></g>
+    <text x="42" y="543" font-size="17" fill="#685e4b">Illustrative arithmetic and segment patterns; not a photograph or a measured board output.</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectVisual from './ProjectVisual.astro';
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, description, category, year, tags, visual, image, imageAlt } = project.data;
+---
+
+<article
+  class="project-card"
+  data-category={category}
+  data-search={`${title} ${description} ${tags.join(' ')}`.toLowerCase()}
+>
+  <a class="project-image-link" href={`/projects/${project.id}/`} tabindex="-1" aria-hidden="true">
+    <ProjectVisual visual={visual} image={image} alt={imageAlt} />
+    <span class="project-open">View project</span>
+  </a>
+  <div class="project-meta">
+    <span>{category}</span>
+    <span>{year}</span>
+  </div>
+  <h3>
+    <a href={`/projects/${project.id}/`}>{title}</a>
+  </h3>
+  <p>{description}</p>
+  <ul class="tags" aria-label="Technologies">
+    {tags.slice(0, 3).map((tag) => (
+      <li>{tag}</li>
+    ))}
+  </ul>
+</article>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630" role="img" aria-labelledby="title desc">
+  <title id="title">Basys 3 calculator modules</title>
+  <desc id="desc">Two four-bit switch inputs feed a multiplier, followed by hexadecimal decoding and a seven-segment display driver. The button path includes synchronization, debouncing and pulse generation, with a separate reset input.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#705e40"/></marker></defs>
+  <rect width="1100" height="630" rx="16" fill="#f5f0e7"/>
+  <g font-family="Arial, sans-serif" fill="#403622">
+    <text x="42" y="53" font-size="20" letter-spacing="2">BASYS 3 · CALCULATOR MODULES</text>
+    <g fill="white" stroke="#bdac8b" stroke-width="2"><rect x="42" y="104" width="225" height="175" rx="10"/><rect x="306" y="104" width="225" height="175" rx="10"/><rect x="570" y="104" width="225" height="175" rx="10"/><rect x="834" y="104" width="225" height="175" rx="10"/></g>
+    <g stroke="#705e40" stroke-width="3" marker-end="url(#arrow)"><path d="M268 192h29"/><path d="M532 192h29"/><path d="M796 192h29"/></g>
+    <g font-size="22" font-weight="bold"><text x="64" y="147">Switch inputs</text><text x="328" y="147">Multiplier</text><text x="592" y="147">Hex decoder</text><text x="856" y="147">Display driver</text></g>
+    <g font-size="19" fill="#685e4b"><text x="64" y="192">A: SW[7:4]</text><text x="64" y="224">B: SW[3:0]</text><text x="328" y="192">4-bit × 4-bit</text><text x="328" y="224">8-bit product</text><text x="592" y="192">Digit value</text><text x="592" y="224">Segment pattern</text><text x="856" y="192">Digit selection</text><text x="856" y="224">Seven-segment LEDs</text></g>
+    <rect x="42" y="327" width="1017" height="199" rx="10" fill="#e9dfce"/>
+    <text x="65" y="367" font-size="22" font-weight="bold">Button handling</text>
+    <text x="65" y="412" font-size="21">btnD → Synchronizer → Debouncer → Pulse generator</text>
+    <text x="65" y="460" font-size="21">btnC → Reset</text>
+    <text x="65" y="498" font-size="18" fill="#685e4b">The input path and reset support the arithmetic and display logic.</text>
+    <text x="42" y="574" font-size="17" fill="#685e4b">Module summary reconstructed from the original project writeup.</text>
+    <text x="42" y="600" font-size="17" fill="#685e4b">This is an explanatory diagram, not an exported Vivado schematic or a recorded timing trace.</text>
+  </g>
+</svg>

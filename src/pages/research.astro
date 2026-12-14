@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+const relatedStudies = (await getCollection('projects'))
+  .filter((project) =>
+    ['afm-scratch-depth', 'perovskite-materials', 'flywheel-energy-storage'].includes(project.id),
+  )
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Research"
+  description="Energy systems modeling, optimization, and stakeholder-aware renewable energy siting research by Kaviyarasan Ganesamoorthy at Binghamton University."
+>
+  <div class="container page-heading">
+    <p class="eyebrow">Energy systems · Optimization · Decision support</p>
+    <h1>
+      Better futures need
+      <br />
+      <span class="serif">better choices.</span>
+    </h1>
+    <p>
+      I study how to plan cleaner energy systems while accounting for spatial constraints, competing
+      priorities, and the preferences that shape what actually gets built.
+    </p>
+  </div>
+  <section class="container" aria-label="Research themes">
+    <div class="research-principles">
+      <div>
+        <h2>Explore alternatives.</h2>
+        <p>
+          Energy planning can offer more than a single answer. Near-optimal alternatives help reveal
+          flexibility and different ways to meet a system’s goals.
+        </p>
+      </div>
+      <div>
+        <h2>Think spatially.</h2>
+        <p>
+          A regional capacity target becomes real through individual sites. Geography connects
+          system-level choices with local constraints and opportunities.
+        </p>
+      </div>
+      <div>
+        <h2>Make trade-offs visible.</h2>
+        <p>
+          Stakeholder priorities can point in different directions. Explicit trade-offs help make
+          those differences part of a planning conversation.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="container section" aria-labelledby="thesis-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Featured study</p>
+        <h2 id="thesis-title">
+          The price of <span class="serif">preference.</span>
+        </h2>
+      </div>
+    </div>
+    <div class="research-feature">
+      <div class="research-feature-copy">
+        <p class="eyebrow">Master’s thesis & INFORMS presentation · 2026</p>
+        <h3>
+          From Least-Cost
+          <br />
+          to Least-Conflict.
+        </h3>
+        <p>
+          Connecting energy system portfolios to renewable energy siting decisions. Updated with
+          preference frontiers and site-selection maps from my November presentation.
+        </p>
+        <a href="/research/clean-energy-siting/" class="button button-lime">
+          Read the research overview
+        </a>
+      </div>
+      <div class="research-feature-visual research-data-visual">
+        <img
+          src="/assets/images/siting-robustness-map.webp"
+          alt="New York candidate sites classified by how consistently they are selected across siting scenarios."
+          width="1800"
+          height="1259"
+          loading="lazy"
+        />
+        <span class="feature-caption">Site robustness · INFORMS presentation, 2026</span>
+      </div>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:80px" aria-labelledby="publications-title">
+    <p class="eyebrow">Sharing the work</p>
+    <h2 id="publications-title" style="font-size:2.5rem;letter-spacing:-.04em;margin-top:15px">
+      Research & presentations.
+    </h2>
+    <article class="publication">
+      <p>Nov 2026</p>
+      <div>
+        <h3>
+          Preference Frontiers Reveal Low-Cost Opportunities for Stakeholder-Aware Renewable Siting
+        </h3>
+        <p class="pub-meta">
+          Kaviyarasan Ganesamoorthy · INFORMS presentation · Advised by Neha Patankar
+        </p>
+        <div class="publication-links">
+          <a class="text-link" href="/presentations/informs-preference-frontiers.pptx">
+            Presentation (PowerPoint)
+          </a>
+          <a
+            class="text-link"
+            href="/research/clean-energy-siting/#preference-frontiers-at-informs"
+          >
+            Methods & findings
+          </a>
+        </div>
+      </div>
+    </article>
+    <article class="publication">
+      <p>2026</p>
+      <div>
+        <h3>
+          From Least-Cost to Least-Conflict: Quantifying the Price of Preference in Clean Energy
+          Siting
+        </h3>
+        <p class="pub-meta">Kaviyarasan Ganesamoorthy · M.S. thesis · Binghamton University</p>
+        <div class="publication-links">
+          <a class="text-link" href={profile.thesis} target="_blank" rel="noopener noreferrer">
+            Thesis record
+          </a>
+          <a class="text-link" href="/research/clean-energy-siting/">
+            Overview
+          </a>
+          <a class="text-link" href="/presentations/clean-energy-siting-thesis.pptx">
+            Thesis presentation (PowerPoint)
+          </a>
+        </div>
+      </div>
+    </article>
+    <article class="publication">
+      <p>2026</p>
+      <div>
+        <h3>Robust Alternatives for Capacity Expansion Models</h3>
+        <p class="pub-meta">
+          Manar Jaradat, Kaviyarasan Ganesamoorthy, and Neha Patankar · SIAM Conference on
+          Optimization · Conference contribution
+        </p>
+        <a
+          class="text-link"
+          href="https://www.siam.org/media/r0be0xtr/op26_abstracts_v3.pdf#page=102"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Conference abstract
+        </a>
+      </div>
+    </article>
+    <article class="publication">
+      <p>2025</p>
+      <div>
+        <h3>Optimizing Renewable Energy Siting in New York State</h3>
+        <p class="pub-meta">
+          Kaviyarasan Ganesamoorthy and Neha Patankar · NERCCS 2025 · Accepted poster
+        </p>
+        <a
+          class="text-link"
+          href="https://nerccs2025.github.io/NERCCS2025-program-book.pdf#page=10"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Conference program
+        </a>
+      </div>
+    </article>
+  </section>
+  <section class="container section" aria-labelledby="related-studies-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Experiments & design studies</p>
+        <h2 id="related-studies-title">
+          More questions, <span class="serif">made tangible.</span>
+        </h2>
+      </div>
+      <p>Course and capstone projects in predictive modeling, energy materials, and storage.</p>
+    </div>
+    <div class="project-grid">
+      {relatedStudies.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+  <section class="home-about">
+    <div class="container about-intro-grid">
+      <div>
+        <p class="eyebrow">Putting research to work</p>
+        <h2>
+          From models
+          <br />
+          to <span class="serif">useful tools.</span>
+        </h2>
+      </div>
+      <div>
+        <p>
+          My graduate research combines renewable energy siting models in Julia and JuMP with
+          spatial data analysis and interactive decision support. My engineering projects show the
+          hands-on foundations behind that work, from analog circuits to camera-based interfaces.
+        </p>
+        <a class="text-link" href="/work/">
+          Explore my engineering projects
+        </a>
+      </div>
+    </div>
+  </section>
+  <Contact />
+</Base>

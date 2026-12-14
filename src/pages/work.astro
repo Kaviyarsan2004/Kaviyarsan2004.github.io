@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All work', ...new Set(projects.map((project) => project.data.category))];
+---
+
+<Base
+  title="Work"
+  description="Explore Kaviyarasan’s work in circuits, computer vision, materials modeling, machine learning, and kinetic energy storage."
+>
+  <div class="container page-heading">
+    <p class="eyebrow">A portfolio of curiosity</p>
+    <h1>
+      Ideas into <span class="serif">practice.</span>
+    </h1>
+    <p>
+      From analog circuits and camera-based interfaces to materials modeling and energy storage.
+      Explore the prototypes, design studies, and experiments behind my engineering journey.
+    </p>
+  </div>
+  <section class="container work-library" aria-label="Project library">
+    <div class="work-controls">
+      <div class="filter-group" aria-label="Filter projects by category">
+        {filters.map((filter, i) => (
+          <button
+            class="filter-button"
+            data-filter={i === 0 ? 'all' : filter}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+      <label class="search-box">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+        <span class="sr-only">Search projects</span>
+        <input
+          id="project-search"
+          type="search"
+          placeholder="Find a project or technology"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+    <p class="results-count" aria-live="polite" aria-atomic="true">
+      <span id="project-count">{projects.length}</span> projects to explore
+    </p>
+    <div class="project-grid" id="project-library">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+    <div class="empty-state" hidden>
+      <h2>No projects found.</h2>
+      <p>Try another search or explore the full collection.</p>
+      <button class="button button-small" id="reset-filters">
+        Show all work
+      </button>
+    </div>
+    <p class="work-note">
+      Explore the writeups for designs, demonstrations, and available source code. You can also find
+      me on{' '}
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      .
+    </p>
+  </section>
+  <Contact />
+</Base>
+<script>
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const input = document.querySelector<HTMLInputElement>('#project-search');
+  const count = document.querySelector('#project-count');
+  const empty = document.querySelector<HTMLElement>('.empty-state');
+  let category = 'all';
+  const update = () => {
+    const query = input?.value.trim().toLocaleLowerCase() || '';
+    let matches = 0;
+    cards.forEach((card) => {
+      const visible =
+        (category === 'all' || card.dataset.category === category) &&
+        (!query || card.dataset.search?.includes(query));
+      card.hidden = !visible;
+      if (visible) matches++;
+    });
+    if (count) count.textContent = String(matches);
+    if (empty) empty.hidden = matches > 0;
+    filters.forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.dataset.filter === category)),
+    );
+    const url = new URL(window.location.href);
+    if (category === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', category);
+    if (query) url.searchParams.set('q', input?.value.trim() || '');
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  };
+  filters.forEach((button) =>
+    button.addEventListener('click', () => {
+      category = button.dataset.filter || 'all';
+      update();
+    }),
+  );
+  input?.addEventListener('input', update);
+  document.querySelector('#reset-filters')?.addEventListener('click', () => {
+    category = 'all';
+    if (input) input.value = '';
+    update();
+    input?.focus();
+  });
+  const params = new URLSearchParams(window.location.search);
+  if (
+    params.get('category') &&
+    filters.some((button) => button.dataset.filter === params.get('category'))
+  )
+    category = params.get('category')!;
+  if (input) input.value = params.get('q') || '';
+  update();
+</script>

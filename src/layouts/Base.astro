@@ -1,0 +1,131 @@
+---
+import { profile } from '../data/profile';
+import '../styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const {
+  title,
+  description = 'Kaviyarasan Ganesamoorthy is a Ph.D. student at Binghamton University working on energy systems, optimization, and stakeholder-aware renewable energy planning.',
+  image = '/art/social.png',
+} = Astro.props;
+const pageTitle = title
+  ? `${title} · ${profile.name}`
+  : `${profile.name} · Energy Systems & Engineering`;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const nav = [
+  { label: 'Research', url: '/research/' },
+  { label: 'Work', url: '/work/' },
+  { label: 'About', url: '/about/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173d32" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="/" aria-label="Kaviyarasan Ganesamoorthy home">
+          kavi<span>.</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {nav.map((item) => (
+            <a href={item.url} aria-current={path.startsWith(item.url) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a class="button button-small header-contact" href="/#contact">
+          Let’s talk
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">
+          <span>Menu</span>
+          <span class="menu-icon" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </span>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        {nav.map((item) => (
+          <a href={item.url}>{item.label}</a>
+        ))}
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="wordmark" href="/" aria-label="Back to home">
+          kavi<span>.</span>
+        </a>
+        <p>Thoughtful systems. Meaningful work.</p>
+        <div>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </div>
+        <small>
+          © {new Date().getFullYear()} {profile.shortName}
+        </small>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const menu = document.querySelector<HTMLElement>('#mobile-nav');
+      const closeMenu = () => {
+        toggle?.setAttribute('aria-expanded', 'false');
+        if (menu) menu.hidden = true;
+      };
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        if (menu) menu.hidden = !open;
+      });
+      menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeMenu();
+          toggle?.focus();
+        }
+      });
+      matchMedia('(min-width: 761px)').addEventListener('change', (event) => {
+        if (event.matches) closeMenu();
+      });
+    </script>
+  </body>
+</html>

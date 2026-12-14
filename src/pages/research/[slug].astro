@@ -1,0 +1,88 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('research')).map((study) => ({
+    params: { slug: study.id },
+    props: { study },
+  }));
+}
+interface Props {
+  study: CollectionEntry<'research'>;
+}
+const { study } = Astro.props;
+const { Content, headings } = await render(study);
+const { title, description, category, year, tags, visual, image, imageAlt, links, note } =
+  study.data;
+---
+
+<Base title={title} description={description}>
+  <header class="container project-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/research/">Research</a>
+      <span aria-hidden="true">/</span>
+      <span>{title}</span>
+    </nav>
+    <p class="eyebrow">
+      {category} · {year}
+    </p>
+    <h1>{title}</h1>
+    <p class="project-deck">{description}</p>
+    <ul class="tags" aria-label="Research methods">
+      {tags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  </header>
+  <div class="container project-layout">
+    <article class="project-body">
+      {image ? (
+        <a
+          class="project-hero-image"
+          href={image}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open full-size image: ${imageAlt || title}`}
+        >
+          <ProjectVisual visual={visual} image={image} alt={imageAlt} />
+        </a>
+      ) : (
+        <ProjectVisual visual={visual} />
+      )}
+      <p class="figure-guide">Select a figure below to view it at full size.</p>
+      <div class="prose">
+        <Content />
+      </div>
+      {note && <p class="project-source-note">{note}</p>}
+    </article>
+    <aside class="project-aside" aria-label="Research information">
+      <div class="aside-block">
+        <h2>Read the research</h2>
+        {links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <div class="aside-block">
+        <h2>On this page</h2>
+        <ul>
+          {headings
+            .filter((h) => h.depth === 2)
+            .map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+        </ul>
+      </div>
+      <div class="aside-block">
+        <h2>More to explore</h2>
+        <a href="/research/">Research background</a>
+        <a href="/work/">Engineering projects</a>
+      </div>
+    </aside>
+  </div>
+</Base>
